@@ -1,0 +1,40 @@
+@using System.Text.Json
+@inject HttpClient _Http
+
+<div class="bg-(--SideMenu) fixed top-10 left-0 hidden
+    sm:flex sm:h-screen sm:w-14 sm:flex-col sm:items-center z-40 text-(--TextColorSpan)">
+
+    @foreach (var item in TopItems)
+    {
+        <SideMenuItem SideMenuItemDTO="@item" />
+    }
+
+    <div class="mt-auto mb-14">
+        @foreach (var item in BottomItems)
+        {
+            <SideMenuItem SideMenuItemDTO="@item" />
+        }
+    </div>
+
+</div>
+
+@code {
+
+    private List<SideMenuItemDTO> TopItems = [];
+    private List<SideMenuItemDTO> BottomItems = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        var options = new JsonSerializerOptions
+        {
+            PropertyNameCaseInsensitive = true
+        };
+
+        var items = await _Http.GetFromJsonAsync<List<SideMenuItemDTO>>(
+            AssetUrl.NoCache("data/SideMenuItems.json"),
+            options) ?? [];
+
+        TopItems = items.Where(i => i.Position == ESideMenuPosition.Top).ToList();
+        BottomItems = items.Where(i => i.Position == ESideMenuPosition.Bottom).ToList();
+    }
+}

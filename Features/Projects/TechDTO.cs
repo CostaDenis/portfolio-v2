@@ -1,4 +1,4 @@
-namespace portfolio_v2.DTOs;
+namespace portfolio_v2.Features.Projects;
 
 public class TechDTO
 {

@@ -1,4 +1,4 @@
-namespace portfolio_v2.Helpers;
+namespace portfolio_v2.Shared;
 
 public static class AssetUrl
 {

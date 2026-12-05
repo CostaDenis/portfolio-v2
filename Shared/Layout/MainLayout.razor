@@ -41,9 +41,4 @@
         await _JSRuntime.InvokeVoidAsync("applyTheme", theme);
     }
 
-    async void OnThemeChanged()
-    {
-        await ApplyTheme();
-        StateHasChanged();
-    }
 }

@@ -1,6 +1,6 @@
 <div class="max-h-full min-h-100 group flex flex-col bg-(--CardColor) w-auto rounded-md justify-between items-center
     mb-4 sm:mb-6 md:mb-8 lg:mb-10 py-2 sm:py-4 md:py-6 px-2 sm:px-4 md:px-6
-     transition-transform duration-500 hover:scale-105">
+    transition-transform duration-500 hover:scale-105 relative">
 
     <h2 class="text-base sm:text-lg md:text-xl lg:text-2xl text-(--ColorSecundary) font-bold mb-1 sm:mb-2">
         @Project.Name
@@ -20,7 +20,7 @@
 
     <div class="flex flex-col xl:flex-row justify-center items-center gap-2 mt-2">
 
-        <GithubButton ProjectUrl="@Project.Url" />
+        <GitHubButton ProjectUrl="@Project.Url" />
 
         @if (!string.IsNullOrEmpty(Project.DeployUrl))
         {

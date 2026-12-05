@@ -1,0 +1,27 @@
+[
+    {
+        "route": "/",
+        "imageSrc": "imgs/menu/home.svg",
+        "hoverImageSrc": "imgs/menu/homeHover.svg",
+        "name": "Início"
+    },
+    {
+        "route": "/projetos",
+        "imageSrc": "imgs/menu/project.svg",
+        "hoverImageSrc": "imgs/menu/projectHover.svg",
+        "name": "Projetos"
+    },
+    {
+        "route": "/contatos",
+        "imageSrc": "imgs/menu/contact.svg",
+        "hoverImageSrc": "imgs/menu/contactHover.svg",
+        "name": "Contatos"
+    },
+    {
+        "route": "/configuracoes",
+        "imageSrc": "imgs/menu/settings.svg",
+        "hoverImageSrc": "imgs/menu/settingsHover.svg",
+        "name": "Configurações",
+        "position": "Bottom"
+    }
+]

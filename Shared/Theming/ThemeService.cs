@@ -1,6 +1,6 @@
 using Microsoft.JSInterop;
 
-namespace portfolio_v2.Services;
+namespace portfolio_v2.Shared.Theming;
 
 public class ThemeService(IJSRuntime jsRuntime)
 {

@@ -1,0 +1,14 @@
+<a href="@ProjectUrl" target="_blank" rel="noopener noreferrer" class="bg-(--ButtonColor) text-(--TextColorButton) font-bold text-sm sm:text-base md:text-lg rounded-lg
+    px-6 py-3 flex items-center justify-center gap-2 min-w-40 h-12 hover:cursor-pointer">
+
+    <img class=" h-5 w-auto" src="imgs/projects/buttons/github.svg" alt="Github">
+    Repositório
+
+</a>
+
+@code {
+
+    [Parameter]
+    [EditorRequired]
+    public string ProjectUrl { get; set; }
+}

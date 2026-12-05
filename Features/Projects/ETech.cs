@@ -1,4 +1,4 @@
-namespace portfolio_v2.Enums;
+namespace portfolio_v2.Features.Projects;
 
 public enum ETech
 {

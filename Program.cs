@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Components.Web;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
 using System.Text.Json.Serialization;
 using portfolio_v2;
-using portfolio_v2.Services;
+using portfolio_v2.Shared.Theming;
 using System.Text.Json;
 
 var builder = WebAssemblyHostBuilder.CreateDefault(args);

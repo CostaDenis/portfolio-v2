@@ -1,0 +1,72 @@
+@inject NavigationManager _NavigationManager
+
+
+<div class="relative w-auto h-auto px-2 py-2 cursor-pointer group"
+     @onclick="@(() => ChangeSection(@SideMenuItemDTO.Route))">
+
+    <div class="absolute left-0 top-0 h-full w-1
+        bg-(--ColorSecundary) rounded-r" hidden="@(!IsActive(@SideMenuItemDTO.Route))">
+    </div>
+
+    @if (IsActive(@SideMenuItemDTO.Route))
+    {
+        <img class="h-auto w-auto" src="@SideMenuItemDTO.HoverImageSrc" alt="@SideMenuItemDTO.Name">
+    }
+    else
+    {
+        <img class="h-auto w-auto block group-hover:hidden" src="@SideMenuItemDTO.ImageSrc" alt="@SideMenuItemDTO.Name">
+        <img class="h-auto w-auto hidden group-hover:block" src="@SideMenuItemDTO.HoverImageSrc"
+             alt="@SideMenuItemDTO.Name">
+    }
+
+    <div class="absolute left-full top-1/2 transform -translate-y-1/2 ml-4 px-3 py-2 text-xs font-medium
+        whitespace-nowrap bg-(--Span) rounded-md border-[0.25px] border-(--ColorBorder) opacity-0 group-hover:opacity-100
+        transition-opacity duration-300 pointer-events-none">
+        @SideMenuItemDTO.Name
+        <div class="absolute -left-1 top-1/2 transform -translate-y-1/2 w-0 h-0 border-t-4 border-b-4 border-r-4 border-t-transparent
+            border-b-transparent border-r-(--ColorBorder)">
+        </div>
+    </div>
+
+</div>
+
+@code {
+
+    [Parameter]
+    [EditorRequired]
+    public SideMenuItemDTO SideMenuItemDTO { get; set; }
+
+    private string CurrentRoute = "";
+
+    protected override void OnInitialized()
+    {
+        UpdateRoute();
+        _NavigationManager.LocationChanged += OnLocationChanged;
+    }
+
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs e)
+    {
+        UpdateRoute();
+        StateHasChanged();
+    }
+
+    private void UpdateRoute()
+    {
+        CurrentRoute = _NavigationManager.
+        ToBaseRelativePath(_NavigationManager.Uri).Trim('/').ToLower();
+    }
+
+    private bool IsActive(string route)
+    {
+        var normalized = route.Trim('/').ToLower();
+
+        if (normalized == "")
+            return string.IsNullOrEmpty(CurrentRoute);
+
+        return CurrentRoute.StartsWith(normalized);
+    }
+
+    protected void ChangeSection(string section)
+            => _NavigationManager.NavigateTo(section.Trim('/'));
+
+}
