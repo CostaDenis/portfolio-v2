@@ -1,0 +1,99 @@
+@inject NavigationManager _NavigationManager
+@inject MenuService _MenuService
+
+<section role="alert" class="w-full max-w-3xl mx-auto mt-14 sm:mt-12 md:mt-10 lg:mt-8 mb-20 sm:mb-6 md:mb-0">
+
+    <h1 class="font-mono font-bold text-7xl sm:text-8xl md:text-9xl text-(--ColorSecundary)">404</h1>
+    <p class="font-sans text-xl sm:text-2xl md:text-3xl text-(--TextColor) mt-2">
+        Página não encontrada
+    </p>
+
+    <div class="mt-8 rounded-md overflow-hidden border-[0.5px] border-(--ColorBorder) font-mono
+        text-sm sm:text-base md:text-lg">
+
+        <div class="flex bg-(--BoardColor) border-b-[0.5px] border-(--ColorBorder)">
+            <span class="px-4 py-2 bg-(--CardColor) text-(--TextColor) border-t-2 border-(--ColorSecundary)">
+                PageNotFound.cs
+            </span>
+        </div>
+
+        <div class="bg-(--CardColor) py-4 overflow-x-auto">
+
+            <div class="@LineClass">
+                <span class="@NumberClass">1</span>
+                <span class="text-(--TextColor) opacity-60">// Ops! Essa rota não existe.</span>
+            </div>
+
+            <div class="@LineClass">
+                <span class="@NumberClass">2</span>
+                <span>
+                    <span class="text-(--KeyColor)">var</span>
+                    <span class="text-(--TextColor)"> rota = </span><span
+                    class="text-(--ValueColor) break-all">"@RequestedPath"</span><span
+                    class="text-(--CommaColor)">;</span>
+                </span>
+            </div>
+
+            <div class="@LineClass">
+                <span class="@NumberClass">3</span>
+                <span>
+                    <span class="text-(--KeyColor)">throw new</span>
+                    <span class="text-(--TextColor)"> PageNotFoundException</span><span
+                    class="text-(--BracketColor)">(</span><span class="text-(--TextColor)">rota</span><span
+                    class="text-(--BracketColor)">)</span><span class="text-(--CommaColor)">;</span>
+                </span>
+            </div>
+
+            <div class="@LineClass">
+                <span class="@NumberClass">4</span>
+            </div>
+
+            <div class="@LineClass">
+                <span class="@NumberClass">5</span>
+                <span class="text-(--TextColor) opacity-60">// Talvez você esteja procurando:</span>
+            </div>
+
+            @for (var i = 0; i < Items.Count; i++)
+            {
+                var item = Items[i];
+
+                <div class="@LineClass">
+                    <span class="@NumberClass">@(i + 6)</span>
+                    <a href="@Href(item.Route)" class="group">
+                        <span class="text-(--TextColor)">Navigate</span><span class="text-(--BracketColor)">(</span><span
+                        class="text-(--ValueColor) underline decoration-transparent
+                        group-hover:decoration-current transition-colors">"@item.Name"</span><span
+                        class="text-(--BracketColor)">)</span><span class="text-(--CommaColor)">;</span>
+                    </a>
+                </div>
+            }
+
+        </div>
+    </div>
+
+    <a href="./" class="inline-block mt-8 bg-(--ButtonColor) text-(--TextColorButton) font-bold rounded-lg
+        px-6 py-3 text-base sm:text-lg duration-500 hover:scale-105">
+        Voltar ao início
+    </a>
+
+</section>
+
+@code {
+
+    private const string LineClass = "flex gap-4 px-4 leading-relaxed min-h-[1.75em]";
+    private const string NumberClass = "w-6 shrink-0 text-right text-(--TextColor) opacity-40 select-none";
+
+    private List<MenuItemDTO> Items = [];
+
+    private string RequestedPath
+        => "/" + _NavigationManager.ToBaseRelativePath(_NavigationManager.Uri);
+
+    protected override async Task OnInitializedAsync()
+        => Items = await _MenuService.GetItemsAsync();
+
+    private static string Href(string route)
+    {
+        var path = route.Trim('/');
+        return path == "" ? "./" : path;
+    }
+}
