@@ -1,7 +1,7 @@
 [
     {
         "name": "Hardware Store",
-        "path": "imgs/projects/HardwareStore.svg",
+        "path": "imgs/projects/HardwareStore.webp",
         "techs": [
             "DotNet",
             "CSharp",
@@ -12,7 +12,7 @@
     },
     {
         "name": "VaultTec - Landing Page",
-        "path": "imgs/projects/VaultTec_LandingPage.svg",
+        "path": "imgs/projects/VaultTec_LandingPage.webp",
         "techs": [
             "HTML",
             "CSS",
@@ -25,7 +25,7 @@
     },
     {
         "name": "CyberHamburgueria",
-        "path": "imgs/projects/CyberHamburgueria.svg",
+        "path": "imgs/projects/CyberHamburgueria.webp",
         "techs": [
             "DotNet",
             "VisualBasic",

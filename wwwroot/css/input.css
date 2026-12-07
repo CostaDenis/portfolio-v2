@@ -1,1 +1,25 @@
 @import "tailwindcss";
+
+/*
+ * Cores usadas pela tela de carregamento (index.html) na primeira visita,
+ * antes de existir um tema salvo. São as do tema padrão (darkVS, em Themes.cs).
+ * Nas visitas seguintes, o script no <head> sobrescreve com o tema escolhido.
+ */
+:root {
+    --bg: #1c1c1c;
+    --TopMenu: #403c3c;
+    --TextColorTopMenu: #bfbfbf;
+    --SideMenu: #383434;
+    --TextColor: #d4d4d4;
+    --ColorSecundary: #499cd6;
+    --ColorBorder: #3d444d;
+}
+
+/* Progresso real do download do Blazor (variáveis definidas pelo blazor.webassembly.js) */
+.loader-progress {
+    width: var(--blazor-load-percentage, 0%);
+}
+
+.loader-percentage::after {
+    content: var(--blazor-load-percentage-text, "");
+}

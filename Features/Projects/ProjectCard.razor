@@ -1,25 +1,26 @@
-<div class="max-h-full min-h-100 group flex flex-col bg-(--CardColor) w-auto rounded-md justify-between items-center
-    mb-4 sm:mb-6 md:mb-8 lg:mb-10 py-2 sm:py-4 md:py-6 px-2 sm:px-4 md:px-6
-    transition-transform duration-500 hover:scale-105 relative">
+<article class="group relative flex flex-col w-full h-full overflow-hidden rounded-md bg-(--CardColor)
+    p-4 sm:p-5 transition-transform duration-300 hover:-translate-y-1">
 
-    <h2 class="text-base sm:text-lg md:text-xl lg:text-2xl text-(--ColorSecundary) font-bold mb-1 sm:mb-2">
+    <h4 class="text-lg md:text-xl font-bold text-center text-(--ColorSecundary)">
         @Project.Name
-    </h2>
-    <img class="max-w-full max-h-full w-auto h-40 mb-2 object-contain" loading="lazy" decoding="async"
-         src="@Project.Path" alt="@Project.Name" />
+    </h4>
 
-    <div class="grid grid-cols-4 gap-2 sm:gap-4 md:gap-6 lg:gap-8 mb-2 mt-2 justify-items-center">
+    @* Moldura 16:9 igual para todos os prints; object-top preserva o topo (cabeçalho) da tela *@
+    <img class="w-full aspect-video mt-3 rounded-sm object-cover object-top" loading="lazy" decoding="async"
+         src="@Project.Path" alt="@Project.Name" width="800" height="450" />
+
+    <div class="flex flex-wrap justify-center gap-3 mt-4">
         @foreach (var tech in Project.Techs)
         {
-            <img class="w-auto h-8" src="@TechMap.Icon(tech)" alt="@tech.ToString()" />
+            <img class="h-6 w-auto" src="@TechMap.Icon(tech)" alt="@tech.ToString()" title="@tech.ToString()" />
         }
     </div>
 
-    <h3 class="text-sm sm:text-base md:text-lg lg:text-xl text-(--TextColor) text-pretty mb-2 sm:mb-4">
+    <p class="mt-4 text-sm md:text-base text-(--TextColor) text-pretty">
         @Project.Description
-    </h3>
+    </p>
 
-    <div class="flex flex-col xl:flex-row justify-center items-center gap-2 mt-2">
+    <div class="flex flex-wrap gap-2 mt-auto pt-5 *:flex-1">
 
         <GitHubButton ProjectUrl="@Project.Url" />
 
@@ -33,7 +34,7 @@
     <div class="absolute bottom-0 left-0 h-1 bg-(--ColorSecundary) w-0 group-hover:w-full transition-all duration-500">
     </div>
 
-</div>
+</article>
 
 @code {
 

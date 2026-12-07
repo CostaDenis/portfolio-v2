@@ -1,7 +1,21 @@
 [
     {
+        "name": "Portfolio Hub",
+        "path": "imgs/projects/portfolio-hub.webp",
+        "techs": [
+            "DotNet",
+            "CSharp",
+            "Blazor",
+            "TailwindCSS",
+            "PostgreSQL",
+            "Docker"
+        ],
+        "description": "Aplicação fullstack para gerenciamento de categorias e produtos, com autenticação JWT e integração entre frontend e backend, focada em arquitetura em camadas.",
+        "url": "https://github.com/CostaDenis/dotnet-fullstack-showcase"
+    },
+    {
         "name": "dotnet-fullstack-showcase",
-        "path": "imgs/projects/showcase.svg",
+        "path": "imgs/projects/showcase.webp",
         "techs": [
             "DotNet",
             "CSharp",
@@ -15,7 +29,7 @@
     },
     {
         "name": "Dima",
-        "path": "imgs/projects/Dima.svg",
+        "path": "imgs/projects/Dima.webp",
         "techs": [
             "DotNet",
             "CSharp",
@@ -28,7 +42,7 @@
     },
     {
         "name": "simplified-picpay",
-        "path": "imgs/projects/simplified_picpay.svg",
+        "path": "imgs/projects/simplified_picpay.webp",
         "techs": [
             "DotNet",
             "CSharp",
@@ -41,7 +55,7 @@
     },
     {
         "name": "Classpions League",
-        "path": "imgs/projects/ClasspionsLeague.svg",
+        "path": "imgs/projects/ClasspionsLeague.webp",
         "techs": [
             "DotNet",
             "CSharp",
@@ -53,7 +67,7 @@
     },
     {
         "name": "TrackMyAssets_API",
-        "path": "imgs/projects/TrackMyAssets.svg",
+        "path": "imgs/projects/TrackMyAssets.webp",
         "techs": [
             "DotNet",
             "CSharp",
@@ -66,7 +80,7 @@
     },
     {
         "name": "calculadora-imc",
-        "path": "imgs/projects/calculadora-imc.svg",
+        "path": "imgs/projects/calculadora-imc.webp",
         "techs": [
             "DotNet",
             "CSharp",

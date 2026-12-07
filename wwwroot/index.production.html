@@ -25,20 +25,48 @@
     <base href="/portfolio-v2/" />
     <link rel="icon" type="image/x-icon" href="imgs/vscode-Ico.ico" />
     <link href="css/output.css" rel="stylesheet" />
+    <script>
+        // Aplica o último tema usado antes do Blazor carregar (as cores são salvas pelo js/theme.js)
+        try {
+            const vars = JSON.parse(localStorage.getItem("themeVars") || "{}");
+            for (const key in vars) document.documentElement.style.setProperty(`--${key}`, vars[key]);
+        } catch { }
+    </script>
     <script src="js/theme.js" defer></script>
 </head>
 
 <body>
     <div id="app">
-        <div class="fixed inset-0 flex flex-col items-center justify-center gap-5 bg-slate-900">
-            <div class="relative h-16 w-16">
-                <div class="absolute inset-0 rounded-full border-4 border-slate-700"></div>
-                <div class="absolute inset-0 rounded-full border-4 border-t-sky-400 animate-spin"></div>
+        <!-- Tela de carregamento: imita a "casca" do layout (TopMenu + SideMenu) para a troca ser imperceptível -->
+        <div class="fixed inset-0 bg-(--bg)">
+
+            <div class="fixed top-0 left-0 w-full h-10 flex items-center bg-(--TopMenu) z-50">
+                <img class="h-4 w-auto px-2" src="imgs/vscode.svg" alt="" />
+                <img class="block sm:hidden h-6 w-auto px-2" src="imgs/menu/hamburger.svg" alt="" />
+                <div class="hidden sm:block text-(--TextColorTopMenu) font-sans text-sm">
+                    <span class="inline-block px-2 py-2 leading-none">File</span>
+                    <span class="inline-block px-2 py-2 leading-none">Edit</span>
+                    <span class="inline-block px-2 py-2 leading-none">View</span>
+                    <span class="inline-block px-2 py-2 leading-none">Help</span>
+                </div>
             </div>
 
-            <p class="text-slate-300 text-sm tracking-wide animate-pulse">
-                Inicializando aplicação…
-            </p>
+            <div class="fixed top-10 left-0 hidden sm:block h-screen w-14 bg-(--SideMenu)"></div>
+
+            <div role="status" class="h-full flex flex-col items-center justify-center gap-6 pt-10 sm:pl-14 font-sans">
+                <img class="h-16 w-auto opacity-60 animate-pulse" src="imgs/vscode.svg" alt="" />
+
+                <div class="w-56 flex flex-col gap-2">
+                    <p class="flex justify-between text-sm text-(--TextColor)">
+                        <span>Abrindo workspace…</span>
+                        <span class="loader-percentage tabular-nums opacity-70"></span>
+                    </p>
+                    <div class="h-0.5 w-full rounded-full bg-(--ColorBorder) overflow-hidden">
+                        <div class="loader-progress h-full bg-(--ColorSecundary) transition-[width] duration-200"></div>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </div>
 
