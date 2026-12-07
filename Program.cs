@@ -4,12 +4,14 @@ using System.Text.Json.Serialization;
 using portfolio_v2;
 using portfolio_v2.Shared.Theming;
 using System.Text.Json;
+using portfolio_v2.Shared.Layout;
 
 var builder = WebAssemblyHostBuilder.CreateDefault(args);
 builder.RootComponents.Add<App>("#app");
 builder.RootComponents.Add<HeadOutlet>("head::after");
 
 builder.Services.AddSingleton<ThemeService>();
+builder.Services.AddScoped<MenuService>();
 
 builder.Services.AddScoped(sp =>
 {

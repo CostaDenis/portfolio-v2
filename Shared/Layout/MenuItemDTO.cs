@@ -1,6 +1,6 @@
 namespace portfolio_v2.Shared.Layout;
 
-public class SideMenuItemDTO
+public class MenuItemDTO
 {
     public string Route { get; set; } = string.Empty;
     public string ImageSrc { get; set; } = string.Empty;
