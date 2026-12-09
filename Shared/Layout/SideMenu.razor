@@ -1,14 +1,14 @@
 @inject MenuService _MenuService
 
-<div class="bg-(--SideMenu) fixed top-10 left-0 hidden
-    sm:flex sm:h-screen sm:w-14 sm:flex-col sm:items-center z-40 text-(--TextColorSpan)">
+<div class="bg-(--SideMenu) fixed top-10 bottom-6 left-0 hidden
+    sm:flex sm:w-14 sm:flex-col sm:items-center z-40 text-(--TextColorSpan)">
 
     @foreach (var item in TopItems)
     {
         <SideMenuItem Item="@item" />
     }
 
-    <div class="mt-auto mb-14">
+    <div class="mt-auto mb-2">
         @foreach (var item in BottomItems)
         {
             <SideMenuItem Item="@item" />

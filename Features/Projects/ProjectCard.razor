@@ -5,8 +5,8 @@
         @Project.Name
     </h4>
 
-    @* Moldura 16:9 igual para todos os prints; object-top preserva o topo (cabeçalho) da tela *@
-    <img class="w-full aspect-video mt-3 rounded-sm object-cover object-top" loading="lazy" decoding="async"
+    @* Moldura 16:9 igual para todos os prints; object-contain mostra a imagem inteira, sem cortes *@
+    <img class="w-full aspect-video mt-3 rounded-sm object-contain bg-(--bg)" loading="lazy" decoding="async"
          src="@Project.Path" alt="@Project.Name" width="800" height="450" />
 
     <div class="flex flex-wrap justify-center gap-3 mt-4">

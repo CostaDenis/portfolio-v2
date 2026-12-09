@@ -37,7 +37,7 @@
 
 <body>
     <div id="app">
-        <!-- Tela de carregamento: imita a "casca" do layout (TopMenu + SideMenu) para a troca ser imperceptível -->
+
         <div class="fixed inset-0 bg-(--bg)">
 
             <div class="fixed top-0 left-0 w-full h-10 flex items-center bg-(--TopMenu) z-50">
@@ -51,7 +51,9 @@
                 </div>
             </div>
 
-            <div class="fixed top-10 left-0 hidden sm:block h-screen w-14 bg-(--SideMenu)"></div>
+            <div class="fixed top-10 bottom-6 left-0 hidden sm:block w-14 bg-(--SideMenu)"></div>
+
+            <div class="fixed bottom-0 left-0 w-full h-6 bg-(--StatusBar)"></div>
 
             <div role="status" class="h-full flex flex-col items-center justify-center gap-6 pt-10 sm:pl-14 font-sans">
                 <img class="h-16 w-auto opacity-60 animate-pulse" src="imgs/vscode.svg" alt="" />

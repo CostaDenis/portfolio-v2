@@ -1,0 +1,73 @@
+@implements IDisposable
+@inject NavigationManager _NavigationManager
+
+<footer class="fixed bottom-0 left-0 w-full h-6 z-50 flex items-center justify-between px-1
+    bg-(--StatusBar) text-(--TextColorStatusBar) font-sans text-xs select-none">
+
+    <div class="flex h-full items-center">
+
+        <a href="https://github.com/CostaDenis/portfolio-v2" target="_blank" rel="noopener noreferrer"
+           class="@ItemClass" title="Ver o código-fonte deste portfólio no GitHub">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path
+                d="M9.5 3.25a2.25 2.25 0 1 1 3 2.122V6A2.5 2.5 0 0 1 10 8.5H6a1 1 0 0 0-1 1v1.128a2.251 2.251 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.5 0v1.836A2.49 2.49 0 0 1 6 7h4a1 1 0 0 0 1-1v-.628A2.25 2.25 0 0 1 9.5 3.25Zm-6 0a.75.75 0 1 0 1.5 0 .75.75 0 0 0-1.5 0Zm8.25-.75a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5ZM4.25 12a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Z" />
+            </svg>
+            main
+        </a>
+
+        <a href="contatos" class="@ItemClass" title="Entre em contato">
+            <span class="relative flex h-2 w-2">
+                <span
+                class="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 animate-ping"></span>
+                <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span>
+            </span>
+            Disponível para oportunidades
+        </a>
+
+    </div>
+
+    <div class="hidden sm:flex h-full items-center">
+        <span class="@StaticItemClass">São Paulo</span>
+        <span class="@StaticItemClass">UTF-8</span>
+        <span class="@StaticItemClass" title="Modo de linguagem da página atual">@CurrentLanguage</span>
+    </div>
+
+</footer>
+
+@code {
+
+    private const string StaticItemClass = "flex h-full items-center gap-1.5 px-2";
+    private const string ItemClass = StaticItemClass + " hover:bg-white/15 transition-colors";
+
+    private static readonly Dictionary<string, string> LanguageByRoute = new()
+    {
+        [""] = "Markdown",
+        ["projetos"] = "Razor",
+        ["contatos"] = "JSON",
+        ["configuracoes"] = "JSON"
+    };
+
+    private const string DefaultLanguage = "C#";
+
+    private string CurrentLanguage
+    {
+        get
+        {
+            var route = _NavigationManager.ToBaseRelativePath(_NavigationManager.Uri)
+                .Split('?', '#')[0]
+                .Trim('/')
+                .ToLowerInvariant();
+
+            return LanguageByRoute.GetValueOrDefault(route, DefaultLanguage);
+        }
+    }
+
+    protected override void OnInitialized()
+        => _NavigationManager.LocationChanged += OnLocationChanged;
+
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs e)
+        => StateHasChanged();
+
+    public void Dispose()
+        => _NavigationManager.LocationChanged -= OnLocationChanged;
+}
