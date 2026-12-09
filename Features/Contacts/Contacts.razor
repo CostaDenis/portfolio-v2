@@ -1,7 +1,5 @@
 @page "/contatos"
 @inject HttpClient _Http
-@using System.Text.Json
-@using System.Text.Json.Serialization
 
 <PageTitle>Contatos | Denis Ferreira</PageTitle>
 
@@ -44,18 +42,5 @@
     private List<ContactDTO>? MyContacts;
 
     protected override async Task OnInitializedAsync()
-    {
-        var options = new JsonSerializerOptions
-        {
-            PropertyNameCaseInsensitive = true
-        };
-
-        options.Converters.Add(new JsonStringEnumConverter());
-
-        MyContacts = await _Http.GetFromJsonAsync<List<ContactDTO>>(
-        AssetUrl.NoCache("data/Contacts.json"),
-        options
-        );
-
-    }
+        => MyContacts = await _Http.GetFromJsonAsync<List<ContactDTO>>("data/Contacts.json");
 }

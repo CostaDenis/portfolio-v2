@@ -1,6 +1,4 @@
 @page "/projetos"
-@using System.Text.Json.Serialization
-@using System.Text.Json
 @inject HttpClient _Http
 
 <PageTitle>Projetos | Denis Ferreira</PageTitle>
@@ -113,32 +111,18 @@ else
 
     protected override async Task OnInitializedAsync()
     {
-        var options = new JsonSerializerOptions
-        {
-            PropertyNameCaseInsensitive = true
-        };
+        // Dispara as 4 requisições ao mesmo tempo e espera todas terminarem
+        var mainTechs = _Http.GetFromJsonAsync<List<TechDTO>>("data/MainTechs.json");
+        var mainProjects = _Http.GetFromJsonAsync<List<ProjectDTO>>("data/MainProjects.json");
+        var secondaryTechs = _Http.GetFromJsonAsync<List<TechDTO>>("data/SecondaryTechs.json");
+        var secondaryProjects = _Http.GetFromJsonAsync<List<ProjectDTO>>("data/SecondaryProjects.json");
 
-        options.Converters.Add(new JsonStringEnumConverter());
+        await Task.WhenAll(mainTechs, mainProjects, secondaryTechs, secondaryProjects);
 
-        MainTechs = await _Http.GetFromJsonAsync<List<TechDTO>>(
-        AssetUrl.NoCache("data/MainTechs.json"),
-        options
-        );
-
-        MainProjects = await _Http.GetFromJsonAsync<List<ProjectDTO>>(
-        AssetUrl.NoCache("data/MainProjects.json"),
-        options
-        );
-
-        SecondaryTechs = await _Http.GetFromJsonAsync<List<TechDTO>>(
-        AssetUrl.NoCache("data/SecondaryTechs.json"),
-        options
-        );
-
-        SecondaryProjects = await _Http.GetFromJsonAsync<List<ProjectDTO>>(
-        AssetUrl.NoCache("data/SecondaryProjects.json"),
-        options
-        );
+        MainTechs = await mainTechs;
+        MainProjects = await mainProjects;
+        SecondaryTechs = await secondaryTechs;
+        SecondaryProjects = await secondaryProjects;
     }
 
 }

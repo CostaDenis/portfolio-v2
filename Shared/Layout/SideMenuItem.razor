@@ -1,8 +1,7 @@
+@implements IDisposable
 @inject NavigationManager _NavigationManager
 
-
-<div class="relative w-auto h-auto px-2 py-2 cursor-pointer group"
-     @onclick="@(() => ChangeSection(Item.Route))">
+<div class="relative w-auto h-auto px-2 py-2 cursor-pointer group" @onclick="@(() => ChangeSection(Item.Route))">
 
     <div class="absolute left-0 top-0 h-full w-1
         bg-(--ColorSecundary) rounded-r" hidden="@(!IsActive(Item.Route))">
@@ -15,8 +14,7 @@
     else
     {
         <img class="h-auto w-auto block group-hover:hidden" src="@Item.ImageSrc" alt="@Item.Name">
-        <img class="h-auto w-auto hidden group-hover:block" src="@Item.HoverImageSrc"
-             alt="@Item.Name">
+        <img class="h-auto w-auto hidden group-hover:block" src="@Item.HoverImageSrc" alt="@Item.Name">
     }
 
     <div class="absolute left-full top-1/2 transform -translate-y-1/2 ml-4 px-3 py-2 text-xs font-medium
@@ -69,4 +67,6 @@
     protected void ChangeSection(string section)
             => _NavigationManager.NavigateTo(section.Trim('/'));
 
+    public void Dispose()
+        => _NavigationManager.LocationChanged -= OnLocationChanged;
 }
