@@ -1,20 +1,21 @@
 # portfolio-v2
 
 Este projeto é a evolução do meu portfólio pessoal, agora desenvolvido com Blazor WebAssembly (WASM) e Tailwind CSS.
-Ele mantém a inspiração visual na interface do Visual Studio Code, porém com um foco muito maior em arquitetura, componentização e organização do código.
+Ele recria a interface do Visual Studio Code, porém com um foco muito maior em arquitetura, componentização e organização do código.
+
+**Acesse:** https://costadenis.github.io/portfolio-v2/
 
 ![Preview](Docs/portfolio.jpg)
 
 
 ## Tecnologias utilizadas
 
-![.NET](https://img.shields.io/badge/DotNet-512BD4.svg?style=for-the-badge&logo=dotnet&logoColor=ffffff)
-![HTML5](https://img.shields.io/badge/HTML-f16529.svg?style=for-the-badge&logo=HTML5&logoColor=ffffff)
-![Tailwind CSS](https://img.shields.io/badge/TAILWIND_CSS-44a8b3.svg?style=for-the-badge&logo=TailwindCSS&logoColor=ffffff)
-![Blazor](https://img.shields.io/badge/Blazor-512BD4.svg?style=for-the-badge&logo=Blazor&logoColor=ffffff)
-![C#](https://img.shields.io/badge/CSHARP-512BD4.svg?style=for-the-badge&logo=Sharp&logoColor=ffffff)
-![JavaScript](https://img.shields.io/badge/JAVASCRIPT-f7df1e.svg?style=for-the-badge&logo=JavaScript&logoColor=000000)
-
+[![Deploy](https://github.com/CostaDenis/portfolio-v2/actions/workflows/main.yml/badge.svg)](https://github.com/CostaDenis/portfolio-v2/actions/workflows/main.yml)
+![.NET 9](https://img.shields.io/badge/.NET-9-512BD4?logo=dotnet&logoColor=white)
+![Blazor WebAssembly](https://img.shields.io/badge/Blazor-WebAssembly-512BD4?logo=blazor&logoColor=white)
+![Tailwind CSS 4](https://img.shields.io/badge/Tailwind%20CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
+![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-deploy-222222?logo=githubpages&logoColor=white)
+![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
 
 ## Contexto
 
@@ -41,13 +42,21 @@ Criando novo card de projeto (antigo):
 
 Criando novo card de projeto (novo):
 
-![Código antigo](Docs/novo.png)
+![Código novo](Docs/novo.png)
+
+## Funcionalidades
+
+- **Interface no estilo VS Code:** barra de título com menus funcionais (File, Edit, View e Help), barra lateral de navegação e barra de status.
+- **Quatro temas:** Visual Studio Dark, One Dark, Monokai Light e Winter is Coming. A escolha fica salva no navegador.
+- **Tela de carregamento:** imita a janela do VS Code, mostra o progresso real do download do Blazor e já aparece no tema escolhido pelo visitante.
+- **Página 404 personalizada:** um "arquivo" `PageNotFound.cs` que lança uma exceção com a rota digitada e sugere as páginas existentes.
+- **Conteúdo orientado a dados:** projetos, tecnologias, contatos e itens de menu vêm de arquivos JSON.
 
 ## Descrição das seções
 
 ### Início
 
-Uma visão geral sobre minha trajetória, foco atual e como venho me desenvolvendo como desenvolvedor backend.
+Uma apresentação sobre quem sou, minha trajetória, a pós-graduação em Arquitetura de Software Distribuído e o projeto que melhor representa meu trabalho atualmente.
 
 ### Projetos
 
@@ -55,19 +64,66 @@ Projetos desenvolvidos para aplicar conceitos de backend, arquitetura, APIs e bo
 
 ### Contatos
 
-Aberto a oportunidades como desenvolvedor backend júnior e projetos freelance.
+Meus contatos, exibidos como um objeto JSON. Aberto a oportunidades como desenvolvedor .NET e projetos freelance.
+
+### Configurações
+
+Troca entre os temas disponíveis.
+
+## Estrutura do projeto
+
+O código é organizado por funcionalidade: o que muda junto fica junto. Cada página mora na pasta da sua feature, junto com os componentes e DTOs que usa (a rota vem da diretiva `@page`, não da pasta).
+
+```
+├── Features/
+│   ├── Home/            # página inicial, foto e apresentação
+│   ├── Projects/        # página, cards, quadro de tecnologias e DTOs
+│   ├── Contacts/        # página e linhas no formato JSON
+│   └── Settings/        # página e cards de tema
+├── Shared/
+│   ├── Layout/          # layout, menus, barra de status e MenuService
+│   ├── Theming/         # temas e ThemeService
+│   └── PageNotFound.razor
+└── wwwroot/
+    ├── data/            # JSONs de projetos, tecnologias, contatos e menus
+    ├── css/             # input.css (Tailwind) e output.css (gerado)
+    ├── js/              # aplicação e persistência do tema
+    └── imgs/
+```
+
+## Dados dinâmicos
+
+As informações de projetos, tecnologias, contatos e menus ficam em arquivos `.json` dentro de `wwwroot/data`.
+No Blazor, esses arquivos são consumidos via `HttpClient`, convertidos para DTOs e então utilizados pelos componentes responsáveis pela renderização.
+
+Na página de projetos, os quatro arquivos são baixados em paralelo:
+
+```csharp
+var mainTechs = _Http.GetFromJsonAsync<List<TechDTO>>("data/MainTechs.json");
+var mainProjects = _Http.GetFromJsonAsync<List<ProjectDTO>>("data/MainProjects.json");
+var secondaryTechs = _Http.GetFromJsonAsync<List<TechDTO>>("data/SecondaryTechs.json");
+var secondaryProjects = _Http.GetFromJsonAsync<List<ProjectDTO>>("data/SecondaryProjects.json");
+
+await Task.WhenAll(mainTechs, mainProjects, secondaryTechs, secondaryProjects);
+```
+
+Para adicionar um projeto, basta incluir uma entrada no JSON e a imagem (em WebP) em `wwwroot/imgs/projects`:
+
+```json
+{
+    "name": "Portfolio Hub",
+    "path": "imgs/projects/portfolio-hub.webp",
+    "techs": ["DotNet", "CSharp", "Blazor", "TailwindCSS", "SQL", "Docker"],
+    "description": "Gerenciador de carteiras de investimento...",
+    "url": "https://github.com/CostaDenis/portfolio-hub"
+}
+```
+
+O campo `deployUrl` é opcional: quando presente, o card exibe também o botão de Deploy.
 
 ## Deploy
 
-O projeto é publicado utilizando GitHub Pages, com build estático do Blazor WebAssembly.
-
-## Observações
-
-- As informações de projetos/tecnologias/contatos são carregadas dinamicamente a partir de arquivos .json localizados em wwwroot/Data.
-
-- No Blazor, esses arquivos são consumidos via HttpClient, convertidos para DTOs, e então utilizados pelos componentes responsáveis pela renderização.
-
-![Código antigo](Docs/projects.png)
+O projeto é publicado automaticamente no GitHub Pages via GitHub Actions a cada push na branch `main`.
 
 ## Pré Requisitos para executar localmente
 
@@ -96,4 +152,3 @@ Execute a aplicação:
   ```bash
   dotnet watch run
   ```
-
