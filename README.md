@@ -50,7 +50,7 @@ Criando novo card de projeto (novo):
 - **Quatro temas:** Visual Studio Dark, One Dark, Monokai Light e Winter is Coming. A escolha fica salva no navegador.
 - **Tela de carregamento:** imita a janela do VS Code, mostra o progresso real do download do Blazor e já aparece no tema escolhido pelo visitante.
 - **Página 404 personalizada:** um "arquivo" `PageNotFound.cs` que lança uma exceção com a rota digitada e sugere as páginas existentes.
-- **Conteúdo orientado a dados:** projetos, contatos e itens de menu vêm de arquivos JSON.
+- **Conteúdo orientado a dados:** projetos, entregas, contatos e itens de menu vêm de arquivos JSON.
 
 ## Descrição das seções
 
@@ -61,6 +61,10 @@ Uma apresentação sobre quem sou, minha trajetória, a pós-graduação em Arqu
 ### Projetos
 
 Projetos desenvolvidos para aplicar conceitos de backend, arquitetura, APIs e boas práticas, com código aberto, demonstrações quando disponíveis e tecnologias utilizadas na prática.
+
+### Entregas
+
+O que já entreguei profissionalmente, exibido como um `git log` no terminal do VS Code. Cada entrega é um commit que pode ser expandido para mostrar as tecnologias e o que foi feito.
 
 ### Contatos
 
@@ -78,6 +82,7 @@ O código é organizado por funcionalidade: o que muda junto fica junto. Cada p�
 ├── Features/
 │   ├── Home/            # página inicial, foto e apresentação
 │   ├── Projects/        # página, cards, mapa de tecnologias e DTOs
+│   ├── Deliveries/      # página no formato git log, prompt e DTOs
 │   ├── Contacts/        # página e linhas no formato JSON
 │   └── Settings/        # página e cards de tema
 ├── Shared/
@@ -85,7 +90,7 @@ O código é organizado por funcionalidade: o que muda junto fica junto. Cada p�
 │   ├── Theming/         # temas e ThemeService
 │   └── PageNotFound.razor
 └── wwwroot/
-    ├── data/            # JSONs de projetos, contatos e menus
+    ├── data/            # JSONs de projetos, entregas, contatos e menus
     ├── css/             # input.css (Tailwind) e output.css (gerado)
     ├── js/              # aplicação e persistência do tema
     └── imgs/
@@ -93,7 +98,7 @@ O código é organizado por funcionalidade: o que muda junto fica junto. Cada p�
 
 ## Dados dinâmicos
 
-As informações de projetos, contatos e menus ficam em arquivos `.json` dentro de `wwwroot/data`.
+As informações de projetos, entregas, contatos e menus ficam em arquivos `.json` dentro de `wwwroot/data`.
 No Blazor, esses arquivos são consumidos via `HttpClient`, convertidos para DTOs e então utilizados pelos componentes responsáveis pela renderização:
 
 ```csharp
@@ -114,6 +119,21 @@ Para adicionar um projeto, basta incluir uma entrada no JSON e a imagem (em WebP
 
 Os valores de `techs` são os nomes do enum `ETech`, e o `TechMap` converte cada um no ícone exibido no card.
 O campo `deployUrl` é opcional: quando presente, o card exibe também o botão de Deploy.
+
+As entregas ficam em `Deliveries.json`, da mais recente para a mais antiga:
+
+```json
+{
+    "date": "2026-04",
+    "title": "Sistema de gestão contábil",
+    "type": "feat",
+    "context": "Freelance para a AMCF Contabilidade",
+    "techs": [".NET 10", "ASP.NET Core", "Blazor WebAssembly", "EF Core", "PostgreSQL"],
+    "sections": [
+        { "title": "Adicionado", "items": ["Livro Diário, Razão, Balancete, DRE e Balanço Patrimonial..."] }
+    ]
+}
+```
 
 ## Deploy
 

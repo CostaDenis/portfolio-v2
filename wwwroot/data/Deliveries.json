@@ -1,0 +1,33 @@
+[
+    {
+        "date": "2026-04",
+        "title": "Sistema de gestão contábil",
+        "type": "feat",
+        "context": "Freelance para a AMCF Contabilidade",
+        "techs": [ ".NET 10", "ASP.NET Core", "Blazor WebAssembly", "EF Core", "PostgreSQL", "Docker Compose", "Caddy" ],
+        "sections": [
+            {
+                "title": "Adicionado",
+                "items": [
+                    "Livro Diário, Razão, Balancete, DRE e Balanço Patrimonial, com exportação em PDF",
+                    "Regras contábeis como partidas dobradas, estornos e encerramento automático do exercício",
+                    "Autenticação JWT"
+                ]
+            },
+            {
+                "title": "Arquitetura",
+                "items": [
+                    "Clean Architecture, com entidades ricas e value objects",
+                    "Mais de 440 testes com MSTest e Testcontainers (PostgreSQL)"
+                ]
+            },
+            {
+                "title": "Deploy",
+                "items": [
+                    "VPS com Docker Compose e Caddy, HTTPS automático e backup diário do banco",
+                    "Em produção no escritório"
+                ]
+            }
+        ]
+    }
+]

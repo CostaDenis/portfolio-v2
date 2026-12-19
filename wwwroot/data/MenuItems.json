@@ -12,6 +12,12 @@
         "name": "Projetos"
     },
     {
+        "route": "/entregas",
+        "imageSrc": "imgs/menu/certificate.svg",
+        "hoverImageSrc": "imgs/menu/certificateHover.svg",
+        "name": "Entregas"
+    },
+    {
         "route": "/contatos",
         "imageSrc": "imgs/menu/contact.svg",
         "hoverImageSrc": "imgs/menu/contactHover.svg",

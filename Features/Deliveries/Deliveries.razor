@@ -1,0 +1,147 @@
+@page "/entregas"
+@inject HttpClient _Http
+
+<PageTitle>Entregas | Denis Ferreira</PageTitle>
+
+<section class="w-full max-w-5xl mt-14 sm:mt-12 md:mt-10 lg:mt-8 mb-20 sm:mb-6 md:mb-0">
+
+    <div class="rounded-md overflow-hidden border-[0.5px] border-(--ColorBorder) font-mono text-sm sm:text-base">
+
+        <div class="flex items-end gap-6 px-4 h-9 bg-(--BoardColor) border-b-[0.5px] border-(--ColorBorder)
+            font-sans text-xs uppercase tracking-wide text-(--TextColor) select-none">
+            <span class="py-2 opacity-50">Problemas</span>
+            <span class="py-2 opacity-50">Saída</span>
+            <span class="py-2 border-b-2 border-(--ColorSecundary)">Terminal</span>
+        </div>
+
+        <div class="bg-(--CardColor) p-4 flex flex-col gap-1 text-(--TextColor)">
+
+            <p>
+                <Prompt /> git log --graph --oneline
+            </p>
+
+            @if (Entries is null)
+            {
+                <p class="opacity-60">Carregando…</p>
+            }
+            else
+            {
+                @for (var i = 0; i < Entries.Count; i++)
+                {
+                    var entry = Entries[i];
+                    var isOpen = Expanded.Contains(entry);
+
+                    @* Linha do commit: clicar mostra/esconde os detalhes *@
+                    <button class="flex w-full gap-2 text-left rounded-sm px-1 -mx-1 cursor-pointer hover:bg-(--bg)"
+                            aria-expanded="@isOpen" @onclick="() => Toggle(entry)">
+
+                        <span class="shrink-0 text-(--ColorSecundary)">*</span>
+                        <span class="shrink-0 text-(--BracketColor)">@ShortHash(entry)</span>
+
+                        <span class="min-w-0">
+                            @if (i == 0)
+                            {
+                                <span class="text-(--KeyColor)">(</span><span class="font-bold text-(--ValueColor)">HEAD -&gt;
+                                main</span><span class="text-(--KeyColor)">)</span>
+                            }
+                            <span class="text-(--KeyColor)">@(entry.Type):</span>
+                            <span>@entry.Title</span>
+                            <span class="opacity-60">· @entry.Context · @FormatDate(entry.Date)</span>
+                        </span>
+                    </button>
+
+                    @* Detalhes, como um git show. A borda à esquerda é a linha do grafo ligando os commits *@
+                    <div class="ml-[0.3rem] pl-5 border-l-[1.5px] border-(--ColorSecundary)">
+                        @if (isOpen)
+                        {
+                            <div class="py-2 flex flex-col gap-1">
+
+                                @if (entry.Techs.Count > 0)
+                                {
+                                    <p>
+                                        <span class="text-(--KeyColor)">Techs:</span>
+                                        <span class="text-(--ValueColor)">@string.Join(", ", entry.Techs)</span>
+                                    </p>
+                                }
+
+                                @foreach (var section in entry.Sections)
+                                {
+                                    <p class="mt-2 text-(--KeyColor)">@section.Title:</p>
+
+                                    @foreach (var item in section.Items)
+                                    {
+                                        <p class="flex gap-2 pl-4">
+                                            <span class="text-(--BracketColor)">-</span>
+                                            <span>@item</span>
+                                        </p>
+                                    }
+                                }
+
+                                @if (!string.IsNullOrEmpty(entry.Url))
+                                {
+                                    <p class="mt-2">
+                                        <a href="@entry.Url" target="_blank" rel="noopener noreferrer"
+                                           class="underline text-(--ColorSecundary) break-all">@entry.Url</a>
+                                    </p>
+                                }
+                            </div>
+                        }
+                    </div>
+                }
+
+                @* Prompt final com o cursor piscando *@
+                <p class="mt-2">
+                    <Prompt />
+                    <span class="inline-block w-2 h-[1.1em] align-middle bg-(--TextColor) animate-pulse"></span>
+                </p>
+            }
+        </div>
+    </div>
+
+    <p class="mt-3 font-sans text-sm text-(--TextColor) opacity-60">
+        Clique em um commit para ver os detalhes.
+    </p>
+
+</section>
+
+@code {
+
+    private static readonly string[] Months =
+        ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+
+    private List<DeliveryDTO>? Entries;
+    private readonly HashSet<DeliveryDTO> Expanded = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        Entries = await _Http.GetFromJsonAsync<List<DeliveryDTO>>("data/Deliveries.json");
+
+        // O commit mais recente já começa aberto, para mostrar que dá para expandir
+        if (Entries is { Count: > 0 })
+            Expanded.Add(Entries[0]);
+    }
+
+    private void Toggle(DeliveryDTO entry)
+    {
+        if (!Expanded.Remove(entry))
+            Expanded.Add(entry);
+    }
+
+    private static string FormatDate(string date)
+    {
+        var parts = date.Split('-');
+        return parts.Length == 2 && int.TryParse(parts[1], out var month) && month is >= 1 and <= 12
+            ? $"{Months[month - 1]} {parts[0]}"
+            : date;
+    }
+
+    //hash fictício
+    private static string ShortHash(DeliveryDTO entry)
+    {
+        uint hash = 2166136261;
+        foreach (var c in entry.Date + entry.Title)
+            hash = (hash ^ c) * 16777619;
+
+        return hash.ToString("x8")[..7];
+    }
+}
