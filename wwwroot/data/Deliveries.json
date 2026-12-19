@@ -4,7 +4,16 @@
         "title": "Sistema de gestão contábil",
         "type": "feat",
         "context": "Freelance para a AMCF Contabilidade",
-        "techs": [ ".NET 10", "ASP.NET Core", "Blazor WebAssembly", "EF Core", "PostgreSQL", "Docker Compose", "Caddy" ],
+        "techs": [
+            ".NET 10",
+            "ASP.NET Core",
+            "Blazor WebAssembly",
+            "Tailwind CSS",
+            "EF Core",
+            "PostgreSQL",
+            "Docker Compose",
+            "Caddy"
+        ],
         "sections": [
             {
                 "title": "Adicionado",
@@ -24,8 +33,8 @@
             {
                 "title": "Deploy",
                 "items": [
-                    "VPS com Docker Compose e Caddy, HTTPS automático e backup diário do banco",
-                    "Em produção no escritório"
+                    "VPS com Docker Compose e Caddy",
+                    "Em produção"
                 ]
             }
         ]
