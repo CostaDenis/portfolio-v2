@@ -50,7 +50,7 @@ Criando novo card de projeto (novo):
 - **Quatro temas:** Visual Studio Dark, One Dark, Monokai Light e Winter is Coming. A escolha fica salva no navegador.
 - **Tela de carregamento:** imita a janela do VS Code, mostra o progresso real do download do Blazor e já aparece no tema escolhido pelo visitante.
 - **Página 404 personalizada:** um "arquivo" `PageNotFound.cs` que lança uma exceção com a rota digitada e sugere as páginas existentes.
-- **Conteúdo orientado a dados:** projetos, tecnologias, contatos e itens de menu vêm de arquivos JSON.
+- **Conteúdo orientado a dados:** projetos, contatos e itens de menu vêm de arquivos JSON.
 
 ## Descrição das seções
 
@@ -77,7 +77,7 @@ O código é organizado por funcionalidade: o que muda junto fica junto. Cada p�
 ```
 ├── Features/
 │   ├── Home/            # página inicial, foto e apresentação
-│   ├── Projects/        # página, cards, quadro de tecnologias e DTOs
+│   ├── Projects/        # página, cards, mapa de tecnologias e DTOs
 │   ├── Contacts/        # página e linhas no formato JSON
 │   └── Settings/        # página e cards de tema
 ├── Shared/
@@ -85,7 +85,7 @@ O código é organizado por funcionalidade: o que muda junto fica junto. Cada p�
 │   ├── Theming/         # temas e ThemeService
 │   └── PageNotFound.razor
 └── wwwroot/
-    ├── data/            # JSONs de projetos, tecnologias, contatos e menus
+    ├── data/            # JSONs de projetos, contatos e menus
     ├── css/             # input.css (Tailwind) e output.css (gerado)
     ├── js/              # aplicação e persistência do tema
     └── imgs/
@@ -93,18 +93,11 @@ O código é organizado por funcionalidade: o que muda junto fica junto. Cada p�
 
 ## Dados dinâmicos
 
-As informações de projetos, tecnologias, contatos e menus ficam em arquivos `.json` dentro de `wwwroot/data`.
-No Blazor, esses arquivos são consumidos via `HttpClient`, convertidos para DTOs e então utilizados pelos componentes responsáveis pela renderização.
-
-Na página de projetos, os quatro arquivos são baixados em paralelo:
+As informações de projetos, contatos e menus ficam em arquivos `.json` dentro de `wwwroot/data`.
+No Blazor, esses arquivos são consumidos via `HttpClient`, convertidos para DTOs e então utilizados pelos componentes responsáveis pela renderização:
 
 ```csharp
-var mainTechs = _Http.GetFromJsonAsync<List<TechDTO>>("data/MainTechs.json");
-var mainProjects = _Http.GetFromJsonAsync<List<ProjectDTO>>("data/MainProjects.json");
-var secondaryTechs = _Http.GetFromJsonAsync<List<TechDTO>>("data/SecondaryTechs.json");
-var secondaryProjects = _Http.GetFromJsonAsync<List<ProjectDTO>>("data/SecondaryProjects.json");
-
-await Task.WhenAll(mainTechs, mainProjects, secondaryTechs, secondaryProjects);
+MainProjects = await _Http.GetFromJsonAsync<List<ProjectDTO>>("data/MainProjects.json");
 ```
 
 Para adicionar um projeto, basta incluir uma entrada no JSON e a imagem (em WebP) em `wwwroot/imgs/projects`:
@@ -119,6 +112,7 @@ Para adicionar um projeto, basta incluir uma entrada no JSON e a imagem (em WebP
 }
 ```
 
+Os valores de `techs` são os nomes do enum `ETech`, e o `TechMap` converte cada um no ícone exibido no card.
 O campo `deployUrl` é opcional: quando presente, o card exibe também o botão de Deploy.
 
 ## Deploy

@@ -5,7 +5,6 @@ namespace portfolio_v2.Features.Projects;
 [JsonConverter(typeof(JsonStringEnumConverter))]
 public enum ETech
 {
-    Access,
     Azure,
     CSharp,
     Blazor,
@@ -16,7 +15,5 @@ public enum ETech
     JavaScript,
     PostgreSQL,
     SQL,
-    SQLite,
-    TailwindCSS,
-    VisualBasic
+    TailwindCSS
 }
