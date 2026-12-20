@@ -49,7 +49,7 @@
         ],
         "description": "Projeto backend baseado em desafio técnico do PicPay, utilizado como base para aprofundar conceitos de arquitetura, regras de negócio e API REST.",
         "url": "https://github.com/CostaDenis/simplified-picpay",
-        "deployUrl": "https://simplified-picpay.onrender.com"
+        "deployUrl": "https://simplified-picpay.onrender.com/swagger/"
     },
     {
         "name": "Classpions League",
